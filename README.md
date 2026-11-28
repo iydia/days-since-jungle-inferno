@@ -27,7 +27,7 @@ python3 main.py
 ^ Every time you want the status, rerun this command.
 Keep it running and it will update at midnight.
 
-## Automate Script on Startup
+## Better Option: Automate Script on Computer Startup
 
 Set some variables that will be referenced later.
 ```bash
