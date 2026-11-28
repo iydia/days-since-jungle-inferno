@@ -24,7 +24,8 @@ Run this app.
 ```bash
 python3 main.py
 ```
-Every time you want the status, run main using the above command.
+^ Every time you want the status, rerun this command.
+Keep it running and it will update at midnight.
 
 ## Automate Script on Startup
 
