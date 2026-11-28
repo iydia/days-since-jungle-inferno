@@ -4,7 +4,12 @@ So what's this app about?
 
 > *It has been `N` days since the `Jungle Inferno Update` for `Team Fortress 2` was released on `October 20, 2017`*. 
 
-## Developer Setup
+## How to run this manually
+
+Clone this repo into some folder.
+```bash
+git glone https://github.com/iydia/days-since-jungle-inferno.git
+```
 
 Install the Discord RPC library and other dependencies.
 ```bash
@@ -19,6 +24,7 @@ Run this app.
 ```bash
 python3 main.py
 ```
+Every time you want the status, run main using the above command.
 
 ## Automate Script on Startup
 
