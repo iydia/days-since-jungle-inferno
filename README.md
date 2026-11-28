@@ -71,7 +71,7 @@ launchctl list | grep jungleinferno
 ```
 A numeric value in the first column indicates a running process
 
-## LaunchAgent Troubleshooting
+## Some Helpful Commands
 
 Restart:
 
