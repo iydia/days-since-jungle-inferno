@@ -19,3 +19,73 @@ Run this app.
 ```bash
 python3 main.py
 ```
+
+## Automate Script on Startup
+
+Set some variables that will be referenced later.
+```bash
+cd ~
+PYTHON_PATH="$(which python3)"
+PROJECT_DIR="$(pwd)"
+PLIST_PATH="$HOME/Library/LaunchAgents/com.jungleinferno.presence.plist"
+```
+
+Create the LaunchAgent.
+```bash
+mkdir -p "$HOME/Library/LaunchAgents"
+```
+
+Copy the contents of `setup.xml` into the LaunchAgent configuration file:
+```bash
+cp path/to/setup.xml "$PLIST_PATH"
+```
+
+Substitute variables.
+```bash
+/usr/libexec/PlistBuddy -c "Set :ProgramArguments:0 $PYTHON_PATH" "$PLIST_PATH"
+/usr/libexec/PlistBuddy -c "Set :WorkingDirectory $PROJECT_DIR" "$PLIST_PATH"
+```
+
+Validate the Configuration.
+```bash
+plutil -lint "$PLIST_PATH"
+```
+Expected output: `OK`.
+
+Register the LaunchAgent.
+```bash
+launchctl bootstrap gui/$(id -u) "$PLIST_PATH"
+```
+**The application will now start automatically upon login**.
+
+Verify the Application.
+```bash
+launchctl list | grep jungleinferno
+```
+A numeric value in the first column indicates a running process
+
+## LaunchAgent Troubleshooting
+
+Restart:
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.jungleinferno.presence
+```
+
+Inspect:
+
+```bash
+launchctl print gui/$(id -u)/com.jungleinferno.presence
+```
+
+Unload:
+
+```bash
+launchctl bootout gui/$(id -u)/com.jungleinferno.presence
+```
+
+Permanently remove automatic startup after unloading:
+
+```bash
+rm "$PLIST_PATH"
+```
