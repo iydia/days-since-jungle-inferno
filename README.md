@@ -2,7 +2,9 @@
 
 So what's this app about?
 
-> *It has been `N` days since the `Jungle Inferno Update` for `Team Fortress 2` was released on `October 20, 2017`*. 
+> *It has been `N` days since the `Jungle Inferno Update` for `Team Fortress 2` was released on `October 20, 2017`*.
+
+So I heard you want to set the above as your Discord activity status.
 
 ## How to run this manually
 
@@ -16,7 +18,8 @@ Install the Discord RPC library and other dependencies.
 python3 -m pip install pypresence python-dotenv
 ```
 
-Copy `.env.example` into `.env`
+Copy `.env.example` into `.env`.
+You will need to ask Lydia for the Discord application ID.
 
 Open Discord.
 
