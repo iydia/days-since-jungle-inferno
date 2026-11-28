@@ -8,7 +8,7 @@ So what's this app about?
 
 Clone this repo into some folder.
 ```bash
-git glone https://github.com/iydia/days-since-jungle-inferno.git
+git clone https://github.com/iydia/days-since-jungle-inferno.git
 ```
 
 Install the Discord RPC library and other dependencies.
